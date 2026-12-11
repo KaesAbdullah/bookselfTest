@@ -11,12 +11,16 @@ import com.davangu.mybookshelf.domain.repository.BooksRepository
  **/
 
 class HomeViewModel(private val repository: BooksRepository): ViewModel() {
+    private val _bookListFull = MutableLiveData<List<Book>>()
     private val _bookList = MutableLiveData<List<Book>>()
     val bookList: LiveData<List<Book>> = _bookList
 
     // Se ejecuta una sola vez al inicio de la aplicacion.
     // Asegura lo que hay
     init {
-        _bookList.value = repository.getAllBooks()
+        _bookListFull.value = repository.getAllBooks()
+        _bookList.value = _bookListFull.value?.let {
+            filterBookList(it, 0)
+        }
     }
 }

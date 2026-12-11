@@ -25,7 +25,6 @@ fun HomeScreen(
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val contentIndex = rememberSaveable { mutableStateOf(0) }
-    // val bookList = rememberSaveable { mutableStateOf(getInitialBooks()) }
     val bookList = homeViewModel.bookList.observeAsState(listOf())
     val bookListFiltered = filterBookList(bookList.value, contentIndex.value)
     Scaffold(
